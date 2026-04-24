@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<body>
+
+    <h2>User Registration</h2>
+    <a href='/User_login'>Logout</a>
+
+    <!-- enctype="multipart/form-data" is mandatory for file/image uploads -->
+    <form action="/file_upload" method="POST" enctype="multipart/form-data" >
+         {% csrf_token %}
+        
+        
+        <label for="name">Full Name:</label><br>
+        <input type="text" name="name"><br><br>
+
+       
+        
+        <label for="profile_image">Upload Profile Image:</label><br>
+        <input type="file" name="image" accept="image/*"><br><br>
+
+        <label for="document">Upload Document (PDF, Doc, etc.):</label><br>
+        <input type="file" name="cv"><br><br>
+
+        <button type="submit">SUBMIT</button>
+    </form>
+
+</body>
+</html>

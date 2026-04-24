@@ -1,0 +1,45 @@
+ {% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My home page</title>
+   
+</head>
+<body>
+    {% include 'header.html' %}
+    
+    <h1>welcome to my home page</h1>
+    <a href="/User_login"><h2>Login here</h2></a>
+
+
+    <form action="/register" method="post">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <th> Name</th>
+                <td><input type="text" placeholder="Enter your name" name="name"></td>
+            </tr>
+            <tr>
+                <th> Email</th>
+                <td><input type="email" placeholder="Enter your mail" name="email"></td>
+            </tr>
+            <tr>
+                <th> user Name</th>
+                <td><input type="text" placeholder="Enter your username" name="username"></td>
+            </tr>
+            <tr>
+                <th> passward</th>
+                <td><input type="passward" placeholder="Enter your passward" name="passward"></td>
+            </tr>
+            <tr>
+                <th><input type="submit" value="SUBMIT"></th>
+                <td><input type="reset" value="RESET"></td>
+            </tr>
+        </table>
+    </form>
+    <img src="{% static 'image/WhatsApp Image 2025-03-23 at 22.52.20_c564bed1.jpg' %}"  alt="image" 
+     style="width:200px; height:auto;">
+
+     {% include 'footer.html' %}
+</body>
+</html>

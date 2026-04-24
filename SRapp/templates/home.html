@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search page</title>
+</head>
+<body>
+    <h1>search page</h1>
+    <form action="/search_data" method="GET">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <th> Search here</th>
+                <td><input type="text" placeholder="Enter your text" name="searchdata"></td>
+            </tr>
+            <tr>
+                <th><input type="submit" value="SUBMIT"></th>
+
+        
+            </tr>
+        </table>
+    </form>
+
+    <hr>
+    <h2>Search result for "{{query}}"</h2>
+    {% if products %}
+    <table border="1">
+        <tr>
+            <th>Product Name</th>
+            <th>Product Brand</th>
+            <th>Product Price</th>
+        </tr>
+        {% for i in products %}
+        <tr>
+            <td>{{ i.pname }}</td>
+            <td>{{ i.pbrand }}</td>
+            <td>{{ i.pprice }}</td>
+            <td><a href="/update/{{i.id}}">Edit</a></td>
+            <td><a href="/delete/{{i.id}}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+        {% elif query %}
+            <p>No data Found</p>
+        {% endif %}
+    </body>
+    
+</html>
+

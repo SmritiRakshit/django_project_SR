@@ -1,0 +1,14 @@
+{% for i in allprofile %}
+  <p>{{ i.fname }}</p>
+
+  {% if i.image %}
+    <img src="{{ i.image.url }}" width="100"><br>
+  {% else %}
+    <p>No image available</p>
+  {% endif %}
+
+  {% if i.cv %}
+  <a href="{{ i.cv.url }}" target="_blank">Download the CV</a>
+  {% endif %}
+  
+{% endfor %}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>modify</title>
+</head>
+
+<body>
+    <h1>modify_product</h1>
+    <p>Hello,{{ name }}!</p>
+
+    <a href="/logout">Logout</a>
+
+
+    <form action="" method="POST">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <th>Product Name:</th>
+                <td><input type="text" placeholder="Enter your new Product name" name="pname" value="{{ product.pname }}"></td>
+            </tr>
+            <tr>
+                <th>Product Price</th>
+                <td><input type="text" placeholder="Enter your new Product Price" name="pprice" value="{{ product.pprice }}"></td>
+            </tr>
+            <tr>
+                <th>Product Brand</th>
+                <td><input type="text" name="pbrand" value="{{ product.pbrand }}" readonly></td>
+            </tr>
+            <tr>
+                <td><input type="submit" value="SUBMIT"></td>
+                <td><input type="reset" value="RESET"></td>
+               
+            </tr>
+        </table>
+    </form>
+
+
+</body>
+
+</html>
