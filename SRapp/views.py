@@ -21,6 +21,8 @@ def header(request):
     return render(request, 'header.html')
 def footer(request):
     return render(request, 'footer.html')
+def slider(request):
+    return render(request, 'ImageSlider.html')
 
 
 

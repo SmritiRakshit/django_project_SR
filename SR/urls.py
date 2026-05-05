@@ -39,6 +39,7 @@ urlpatterns = [
     path('delete/<int:id>', views.delete_data),
     path('header', views.header),
     path('footer', views.footer),
+    path('slider', views.slider),
 
 
 ]
